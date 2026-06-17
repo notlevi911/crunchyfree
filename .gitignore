@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment files - never commit secrets, only .env.example files
+.env
+.env.local
+.env.*.local
+
+# Next.js build output
+.next/
+out/
+
+# SQLite database (user data, not source)
+backend/data/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+
+# Claude Code session data - local only, not part of the app
+.claude/
+
+# Misc build artifacts
+dist/
+build/
