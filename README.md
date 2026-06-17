@@ -27,10 +27,8 @@ Copy each `.env.example` to `.env` (or `.env.local` for the frontend) first.
 
 ## Running on a headless home server
 
-See the deployment walkthrough this repo was set up for - in short:
-
-1. Install Node.js and (for the cookie refresher) Google Chrome.
-2. Install Xvfb for a virtual display.
-3. Set the frontend's env to relative paths (`NEXT_PUBLIC_API_BASE=/api`, `NEXT_PUBLIC_BACKEND_BASE=/api`) and build it.
-4. Run all four services (`animepahe-api`, `backend`, `frontend`, `reverse-proxy`).
-5. Put `reverse-proxy` (port `8080`) behind a tunnel (e.g. `cloudflared tunnel --url http://localhost:8080`) or your router, depending on how you want to reach it.
+1. Install Node.js, Google Chrome (for the cookie refresher), Xvfb (virtual display), and `cloudflared`.
+2. `npm install` in each of the four folders.
+3. Copy each `.env.example` (`.env.local.example` for the frontend) and fill it in. In `frontend/.env.local`, use the relative-path option (`NEXT_PUBLIC_API_BASE=/api`, `NEXT_PUBLIC_BACKEND_BASE=/api`) so it keeps working no matter what hostname the tunnel hands out.
+4. `chmod +x start.sh` (the executable bit doesn't survive a Windows→GitHub→Linux round trip).
+5. Run `./start.sh` from the repo root. It builds the frontend if needed, starts all four services, then runs a Cloudflare quick tunnel in the foreground - your public URL prints to the terminal. Ctrl+C stops everything.
