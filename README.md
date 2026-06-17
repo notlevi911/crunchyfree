@@ -29,6 +29,7 @@ Copy each `.env.example` to `.env` (or `.env.local` for the frontend) first.
 
 1. Install Node.js, Google Chrome (for the cookie refresher), Xvfb (virtual display), and `cloudflared`.
 2. `npm install` in each of the four folders.
-3. Copy each `.env.example` (`.env.local.example` for the frontend) and fill it in. In `frontend/.env.local`, use the relative-path option (`NEXT_PUBLIC_API_BASE=/api`, `NEXT_PUBLIC_BACKEND_BASE=/api`) so it keeps working no matter what hostname the tunnel hands out.
-4. `chmod +x start.sh` (the executable bit doesn't survive a Windows→GitHub→Linux round trip).
-5. Run `./start.sh` from the repo root. It builds the frontend if needed, starts all four services, then runs a Cloudflare quick tunnel in the foreground - your public URL prints to the terminal. Ctrl+C stops everything.
+3. `chmod +x start.sh` (the executable bit doesn't survive a Windows→GitHub→Linux round trip).
+4. Run `./start.sh` from the repo root. It creates each `.env` from `.env.example` if missing (generating a random `JWT_SECRET` for the backend, and pointing the frontend at relative `/api` paths so it keeps working no matter what hostname the tunnel hands out), builds the frontend if needed, starts all four services, then runs a Cloudflare quick tunnel in the foreground - your public URL prints to the terminal. Ctrl+C stops everything.
+
+If you need a non-default value (e.g. a custom `BASE_URL` in `animepahe-api/.env`), edit the `.env` files after the first run and restart `./start.sh`.

@@ -27,16 +27,32 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-require_env() {
-    if [ ! -f "$1" ]; then
-        echo "Missing $1 - copy it from the matching .env.example in that folder and fill it in first."
-        exit 1
-    fi
-}
+if [ ! -f animepahe-api/.env ]; then
+    echo "Creating animepahe-api/.env from .env.example..."
+    cp animepahe-api/.env.example animepahe-api/.env
+fi
 
-require_env animepahe-api/.env
-require_env backend/.env
-require_env frontend/.env.local
+if [ ! -f backend/.env ]; then
+    echo "Creating backend/.env from .env.example..."
+    cp backend/.env.example backend/.env
+fi
+if grep -q "change-this-to-a-long-random-string" backend/.env 2>/dev/null; then
+    echo "Generating a random JWT_SECRET..."
+    if command -v openssl >/dev/null 2>&1; then
+        SECRET="$(openssl rand -hex 32)"
+    else
+        SECRET="$(head -c32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+    fi
+    sed -i "s/change-this-to-a-long-random-string/$SECRET/" backend/.env
+fi
+
+if [ ! -f frontend/.env.local ]; then
+    echo "Creating frontend/.env.local with relative API paths (for use behind reverse-proxy/)..."
+    cat > frontend/.env.local <<'EOF'
+NEXT_PUBLIC_API_BASE=/api
+NEXT_PUBLIC_BACKEND_BASE=/api
+EOF
+fi
 
 if ! command -v cloudflared >/dev/null 2>&1; then
     echo "cloudflared is not installed. Install it first: sudo pacman -S cloudflared"
